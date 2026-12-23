@@ -1134,7 +1134,7 @@ champ de pesanteur terrestre considéré uniforme.</li>
 <ul>
 <li>A la ligne 4 et 5, on génère les points de coordonnées (x,y) dans des tableaux séparés.</li>
 <li>A la ligne 7, on crée avec la fonction <code class="language-python highlight"><span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span></code> un objet Figure dans <code class="language-python highlight"><span class="n">fig</span></code> qui représente 
-la figure principale de la fenêtre d'affichage et un objet Axes dans <code class="language-python highlight"><span class="n">ax</span></code> qui représente le ou les graphiques 
+la zone de la fenêtre d'affichage et un objet Axes dans <code class="language-python highlight"><span class="n">ax</span></code> qui représente le ou les graphiques 
 de la figure (et non les axes contrairement à ce qu'on pourrait penser...). </li>
 <li>A la ligne 8, on trace la courbe à partir des tableaux <code class="language-python highlight"><span class="n">x</span></code> et <code class="language-python highlight"><span class="n">y</span></code> dans le graphique <code class="language-python highlight"><span class="n">ax</span></code> 
 avec la méthode <code class="language-python highlight"><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">)</span></code></li>
@@ -1704,11 +1704,12 @@ Pour éviter cela, on peut utiliser <code class="language-python highlight"><spa
 </details>
 <p>Le programme précédent trace un vecteur <span class="arithmatex">\(\vec{V}\)</span> de coordonnées (3,4) au point (1,1) dans un repère orthonormé tel que 
 la longueur du vecteur L sur le dessin vaut <span class="arithmatex">\(L = \frac{\lVert\vec{V}\rVert} {scale}\)</span>.<br />
-Comme <code class="language-python highlight"><span class="n">scale</span> <span class="o">=</span> <span class="mi">1</span></code>, alors <span class="arithmatex">\(L = \lVert\vec{V}\rVert = 5\)</span>. <br />
-Si on modifie <code class="language-python highlight"><span class="n">scale</span> <span class="o">=</span> <span class="mi">2</span></code>, le vecteur garde la même direction mais sa longueur sur le dessin L est divisé par 2 
-et vaut 2.5 alors que sa norme réelle vaut toujours 5.<br />
-Le paramètre <code class="language-python highlight"><span class="n">scale</span></code> permet donc de définir l'échelle des vecteurs. </p>
-<p>Pour représenter cette échelle des vecteurs sur le dessin, on utilise la méthode <code class="language-python highlight"><span class="o">.</span><span class="n">quiverkey</span><span class="p">(</span><span class="o">....</span><span class="p">)</span></code> d'un 
+Ici, la norme réelle du vecteur <span class="arithmatex">\(\vec{V}\)</span> vaut 5.<br />
+Comme <code class="language-python highlight"><span class="n">scale</span> <span class="o">=</span> <span class="mi">1</span></code>, alors la longueur sur le dessin  est égale à la norme réelle, soit <span class="arithmatex">\(L = 5\)</span> (le vecteur part de <span class="arithmatex">\((1,1)\)</span> et pointe exactement vers <span class="arithmatex">\((1+3, 1+4) = (4,5)\)</span>.<br />
+Si on modifie <code class="language-python highlight"><span class="n">scale</span> <span class="o">=</span> <span class="mi">2</span></code>, La longueur sur le dessin devient <span class="arithmatex">\(L = \frac{\Vert{}\vec{u}\Vert{}}{\text{scale}} = \frac{5}{2} = 2,5\)</span> (le vecteur part toujours de <span class="arithmatex">\((1,1)\)</span>, garde la même direction, mais s'arrête au point <span class="arithmatex">\((2.5 , 3)\)</span>.</p>
+<p>Le paramètre <code class="language-python highlight"><span class="n">scale</span></code> permet donc d'ajuster la longueur des vecteurs sur le graphique afin de les rendre plus visibles. </p>
+<p>Remarque : par défaut, Matplotlib adapte les axes à la forme rectangulaire de la fenêtre (souvent plus large que haute). Une unité sur l'axe horizontal <span class="arithmatex">\(x\)</span> peut être donc visuellement plus grande qu'une unité sur l'axe vertical <span class="arithmatex">\(y\)</span>. Pour éviter que le repère n'écrase un axe par rapport à l'autre et ne fausse visuellement les angles, il faut que le repère reste orthonormé en ajoutant <code class="language-python highlight"><span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s1">'equal'</span><span class="p">)</span></code></p>
+<p>Pour représenter l'échelle des vecteurs sur le dessin, on utilise la méthode <code class="language-python highlight"><span class="o">.</span><span class="n">quiverkey</span><span class="p">(</span><span class="o">....</span><span class="p">)</span></code> d'un 
 objet Axes avec les arguments suivants : </p>
 <ul>
 <li><code class="language-python highlight"><span class="n">q</span></code> qui représente l'objet Quiver obtenu lors du tracé des vecteurs</li>
@@ -1717,6 +1718,10 @@ objet Axes avec les arguments suivants : </p>
 <li><code class="language-python highlight"><span class="n">u</span></code> qui représente la norme réelle de référence des vecteurs </li>
 <li><code class="language-python highlight"><span class="n">label</span></code> qui représente la légende de l'échelle sous forme de chaîne de caractères</li>
 </ul>
+<p>La longueur du vecteur affiché en légende <span class="arithmatex">\(L_{clé}\)</span> est égale au quotient de <span class="arithmatex">\(u\)</span> par le <span class="arithmatex">\(scale\)</span> stocké dans <code class="language-python highlight"><span class="n">q</span></code>.
+Voici la relation exacte qui relie ces deux arguments lorsque l'on utilise <code class="language-python highlight"><span class="n">ax</span><span class="o">.</span><span class="n">quiverkey</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span></code> :
+<span class="arithmatex">\(L_{\text{clé}}=\frac{u}{scale}\)</span></p>
+<p>Remarque : le texte écrit dans <code class="language-python highlight"><span class="n">label</span></code> doit obligatoirement correspondre à la valeur <code class="language-python highlight"><span class="n">u</span></code></p>
 <details class="example">
 <summary>Test 9.7.2 : Echelle</summary>
 <div class="tabbed-set tabbed-alternate" data-tabs="11:1"><input checked="checked" id="__tabbed_11_1" name="__tabbed_11" type="radio" /><div class="tabbed-labels"><label for="__tabbed_11_1">Enoncé </label></div>
@@ -1747,9 +1752,7 @@ objet Axes avec les arguments suivants : </p>
 <span class="normal"><a href="#__codelineno-10-21">21</a></span>
 <span class="normal"><a href="#__codelineno-10-22">22</a></span>
 <span class="normal"><a href="#__codelineno-10-23">23</a></span>
-<span class="normal"><a href="#__codelineno-10-24">24</a></span>
-<span class="normal"><a href="#__codelineno-10-25">25</a></span>
-<span class="normal"><a href="#__codelineno-10-26">26</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="normal"><a href="#__codelineno-10-24">24</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 </span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 </span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3"></a>
 </span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4"></a><span class="c1">#origine du vecteur</span>
@@ -1771,19 +1774,16 @@ objet Axes avec les arguments suivants : </p>
 </span><span id="__span-10-20"><a id="__codelineno-10-20" name="__codelineno-10-20"></a><span class="n">ax</span><span class="o">.</span><span class="n">quiverkey</span><span class="p">(</span><span class="n">q1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"1 m/s"</span><span class="p">)</span>
 </span><span id="__span-10-21"><a id="__codelineno-10-21" name="__codelineno-10-21"></a><span class="n">ax</span><span class="o">.</span><span class="n">quiverkey</span><span class="p">(</span><span class="n">q2</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"1 m/s"</span><span class="p">)</span>
 </span><span id="__span-10-22"><a id="__codelineno-10-22" name="__codelineno-10-22"></a>
-</span><span id="__span-10-23"><a id="__codelineno-10-23" name="__codelineno-10-23"></a><span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">6</span><span class="p">)</span>
-</span><span id="__span-10-24"><a id="__codelineno-10-24" name="__codelineno-10-24"></a><span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">6</span><span class="p">)</span>
-</span><span id="__span-10-25"><a id="__codelineno-10-25" name="__codelineno-10-25"></a>
-</span><span id="__span-10-26"><a id="__codelineno-10-26" name="__codelineno-10-26"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span> <span class="c1">#Affiche la fenêtre</span>
+</span><span id="__span-10-23"><a id="__codelineno-10-23" name="__codelineno-10-23"></a>
+</span><span id="__span-10-24"><a id="__codelineno-10-24" name="__codelineno-10-24"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span> <span class="c1">#Affiche la fenêtre</span>
 </span></code></pre></div></td></tr></table></div></li>
 </ol>
 </div>
 </div>
 </div>
 </details>
-<p>Le programme précédent ajoute deux échelles sur le dessin telle qu'une norme réelle de 1 correspond à 1 m/s. 
-Une mesure à la régle directement sur l'écran de la longueur du vecteur et de l'échelle permet de déterminer la norme 
-réelle des 2 vecteurs à 5 m/s environ quelque soit le paramètre <code class="language-python highlight"><span class="n">scale</span></code> choisi.</p>
+<p>Le programme précédent trace le même vecteur avec deux longueurs différentes mais avec la même norme réelle de 5 m/s.
+En effet, en fixant <code class="language-python highlight"><span class="n">u</span><span class="o">=</span><span class="mi">1</span></code>, <code class="language-python highlight"><span class="n">ax</span><span class="o">.</span><span class="n">quiverkey</span></code> définit automatiquement la bonne longueur de l'échelle pour que la norme réelle des vecteurs reste la même. Ici 1 unité de longueur sur le dessin correspond à 1 m/s.</p>
 <details class="example">
 <summary>Test 9.7.3 : Vecteur vitesse</summary>
 <div class="tabbed-set tabbed-alternate" data-tabs="12:2"><input checked="checked" id="__tabbed_12_1" name="__tabbed_12" type="radio" /><input id="__tabbed_12_2" name="__tabbed_12" type="radio" /><div class="tabbed-labels"><label for="__tabbed_12_1">Enoncé </label><label for="__tabbed_12_2">Solution</label></div>
@@ -1993,7 +1993,7 @@ de manière répétitive afin de mettre à jour les éléments du graphique. Les
 </span><span id="__span-12-27"><a id="__codelineno-12-27" name="__codelineno-12-27"></a><span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="n">t</span><span class="p">):</span>
 </span><span id="__span-12-28"><a id="__codelineno-12-28" name="__codelineno-12-28"></a>    <span class="n">y</span> <span class="o">=</span>  <span class="n">A</span> <span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">*</span><span class="n">t</span><span class="o">/</span><span class="n">T</span> <span class="o">-</span> <span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">*</span><span class="n">x</span><span class="o">/</span><span class="p">(</span><span class="n">c</span><span class="o">*</span><span class="n">T</span><span class="p">))</span>
 </span><span id="__span-12-29"><a id="__codelineno-12-29" name="__codelineno-12-29"></a>    <span class="n">courbe</span><span class="o">.</span><span class="n">set_data</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
-</span><span id="__span-12-30"><a id="__codelineno-12-30" name="__codelineno-12-30"></a>    <span class="n">time_text</span><span class="o">.</span><span class="n">set_text</span><span class="p">(</span><span class="s1">'Temps écoulé = </span><span class="si">{:.2f}</span><span class="s1"> s'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>   
+</span><span id="__span-12-30"><a id="__codelineno-12-30" name="__codelineno-12-30"></a>    <span class="n">time_text</span><span class="o">.</span><span class="n">set_text</span><span class="p">(</span><span class="s1">'Temps simulé = </span><span class="si">{:.2f}</span><span class="s1"> s'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>   
 </span><span id="__span-12-31"><a id="__codelineno-12-31" name="__codelineno-12-31"></a>    <span class="k">return</span> <span class="n">courbe</span><span class="p">,</span><span class="n">time_text</span>
 </span><span id="__span-12-32"><a id="__codelineno-12-32" name="__codelineno-12-32"></a>
 </span><span id="__span-12-33"><a id="__codelineno-12-33" name="__codelineno-12-33"></a><span class="n">animation</span> <span class="o">=</span> <span class="n">ani</span><span class="o">.</span><span class="n">FuncAnimation</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span> <span class="n">update</span><span class="p">,</span> <span class="n">frames</span><span class="o">=</span><span class="n">temps</span><span class="p">,</span> <span class="n">interval</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">repeat</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">blit</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -2008,8 +2008,9 @@ de manière répétitive afin de mettre à jour les éléments du graphique. Les
 <p>Le programme précédent trace une onde sinusoidale progressive de fréquence f qui se propage dans la direction de l'axe 
 (Ox) dans le sens des x positifs à la célérité c. <br />
 La classe <code class="language-python highlight"><span class="n">FuncAnimation</span></code> appelle la fonction <code class="language-python highlight"><span class="n">update</span></code> qui met à jour le graphique tous les <code class="language-python highlight"><span class="mi">20</span> <span class="n">ms</span></code>
-en traçant l'onde dans l'espace sur l'intervalle <span class="arithmatex">\([0;5\lambda]\)</span>, à un temps <code class="language-python highlight"><span class="n">t</span></code> variant de 0 à 10s avec un pas <code class="language-python highlight"><span class="n">dt</span></code>. <br />
-Un timer est aussi affiché donnant le temps écoulé depuis l'instant <code class="language-python highlight"><span class="n">t</span> <span class="o">=</span> <span class="mi">0</span></code>. </p>
+en traçant l'onde dans l'espace sur l'intervalle <span class="arithmatex">\([0;5\lambda]\)</span>, à un temps <code class="language-python highlight"><span class="n">t</span></code> variant de 0 à 10 s avec un pas <code class="language-python highlight"><span class="n">dt</span></code>. <br />
+Un timer est aussi affiché donnant le temps <code class="language-python highlight"><span class="n">t</span></code> associée à chaque instant de propagation de l'onde depuis 
+l'instant <code class="language-python highlight"><span class="n">t</span> <span class="o">=</span> <span class="mi">0</span></code> (temps simulé, différent du temps réel). </p>
 <div class="admonition note">
 <p class="admonition-title">Ce qu'il faut savoir faire avant de continuer :</p>
 <ul class="task-list">
